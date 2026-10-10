@@ -1,0 +1,33 @@
+{
+  "model": "u2net",
+  "versions": {
+    "rembg": "2.0.84",
+    "onnxruntime": "1.30.0",
+    "pillow": "12.3.0",
+    "numpy": "2.4.6"
+  },
+  "cases": {
+    "solid": {
+      "solid_mask": true,
+      "bbox": [
+        299,
+        199,
+        661,
+        522
+      ]
+    },
+    "soft": {
+      "solid_mask": false,
+      "bbox": [
+        292,
+        192,
+        670,
+        528
+      ]
+    }
+  },
+  "pipeline_default_size": [
+    398,
+    359
+  ]
+}

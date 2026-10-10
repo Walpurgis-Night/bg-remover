@@ -1,0 +1,20 @@
+# フリマ出品用・背景除去ツール
+#
+# 必要環境:
+#   - Python 3.11（このPCは 3.14 も併存。venv作成時は py -3.11 を明示すること）
+#   - Microsoft Visual C++ 再頒布可能パッケージ 14.40 以降
+#     （古いと onnxruntime の import が DLL初期化エラーで失敗する）
+#
+# インストール:
+#   py -3.11 -m venv .venv
+#   .venv\Scripts\activate
+#   pip install -r requirements.txt
+
+# 背景除去（CPU版 onnxruntime 込み）
+rembg[cpu]>=2.0.60
+
+# UI
+gradio>=5.0
+
+# 画像処理
+pillow>=10.0

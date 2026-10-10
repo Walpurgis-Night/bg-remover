@@ -1,0 +1,11 @@
+# CI（GitHub Actions）用。バージョンを完全固定する。
+#
+# 固定する理由：部品（rembg・onnxruntime 等）の更新で背景除去の結果が変わったことを、
+# 「Dependabot がこのファイルを更新する PR」→「回帰テストが落ちる」で検知するため。
+# アプリの実行用は requirements.txt（下限指定）を使う。
+# gradio は UI 専用で、テスト対象外なので入れない。
+rembg[cpu]==2.0.84
+onnxruntime==1.30.0
+pillow==12.3.0
+numpy==2.4.6
+pytest==9.1.1

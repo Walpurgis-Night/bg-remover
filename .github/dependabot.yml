@@ -1,0 +1,13 @@
+# 部品（rembg・onnxruntime 等）の新しい版が出たら、ci/requirements.txt を更新する PR を作る。
+# その PR で回帰テストが走り、背景除去の結果が変わったかどうかが分かる。
+# 利用者向けの requirements.txt（下限指定）は監視しない（CI に影響しないため）。
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /ci
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

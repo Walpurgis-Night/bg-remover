@@ -99,12 +99,16 @@ def test_ut09_to_square_centers_subject():
 
 
 def test_ut10_apply_background_white_fills_transparent():
-    img = rgba((2, 1), (0, 0, 0, 0))
+    img = rgba((3, 1), (0, 0, 0, 0))
     img.putpixel((1, 0), (255, 0, 0, 255))
+    img.putpixel((2, 0), (255, 0, 0, 128))
     out = p.apply_background(img, p.BG_WHITE)
     assert out.mode == "RGB"
     assert out.getpixel((0, 0)) == (255, 255, 255)
     assert out.getpixel((1, 0)) == (255, 0, 0)
+    # 半透明：255×128/255 + 255×127/255 → (255, 127, 127)。Pillow の整数計算の丸めで ±1
+    for got, want in zip(out.getpixel((2, 0)), (255, 127, 127)):
+        assert abs(got - want) <= 1
 
 
 def test_ut11_apply_background_transparent_keeps_rgba():

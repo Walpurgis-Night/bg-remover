@@ -20,7 +20,7 @@ ID の対応：`UT-xx` → `tests/test_unit.py` の `test_utxx_*`、`RT-xx` → 
 | UT-07 | `add_margin` | 境界値 | 200×100、余白15%（UI 上限） | 260×160 | R1 |
 | UT-08 | `to_square` | 同値分割 | 300×100 | 1200×1200 | R1 |
 | UT-09 | `to_square` | 同値分割 | 300×100 を 300 四方に | 上の余白は透明、中央は被写体 | R1 |
-| UT-10 | `apply_background` | 同値分割 | 透明＋赤の画素、白背景 | RGB。透明部は白、赤はそのまま | R1 |
+| UT-10 | `apply_background` | 同値分割 | `(255, 0, 0, 255)` と `(0, 0, 0, 0)` の画素、白背景 | RGB。それぞれ `(255, 0, 0)` と `(255, 255, 255)` | R1 |
 | UT-11 | `apply_background` | 同値分割 | 透明を指定 | RGBA のまま同じ画像 | R1 |
 | UT-12 | `output_filename` | 同値分割 | `IMG_0001.jpg`／`photos/IMG_0001.JPEG`／`a.b.c.png`／`商品写真.webp` | `元の名前_removed.png`（拡張子は最後の . のみ外す） | — |
 | UT-13 | `output_filename` | 同値分割 | `C:\photos\IMG_0001.jpg`（Windows のみ） | `IMG_0001_removed.png` | — |

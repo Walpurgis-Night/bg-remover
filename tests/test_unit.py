@@ -84,8 +84,16 @@ def test_ut07_add_margin_upper_bound():
 # --- to_square ---------------------------------------------------------
 
 
-def test_ut08_to_square_resizes_to_1200():
-    out = p.to_square(rgba((300, 100)))
+@pytest.mark.parametrize(
+    "size",
+    [
+        (200, 100),  # 長辺 200 < 1200 → 拡大
+        (1200, 400),  # 長辺 1200 ちょうど → 拡大も縮小もしない
+        (1080, 1920),  # 縦長、長辺 1920 > 1200 → 縮小
+    ],
+)
+def test_ut08_to_square_resizes_to_1200(size):
+    out = p.to_square(rgba(size))
     assert out.size == (p.SQUARE_SIZE, p.SQUARE_SIZE)
 
 

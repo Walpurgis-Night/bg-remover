@@ -60,7 +60,7 @@ jobs:
 
       - name: 失敗時の出力マスクを保存
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: regression-actual-masks
           path: tests/_artifacts/

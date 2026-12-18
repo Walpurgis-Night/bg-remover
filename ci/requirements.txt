@@ -4,7 +4,7 @@
 # 「Dependabot がこのファイルを更新する PR」→「回帰テストが落ちる」で検知するため。
 # アプリの実行用は requirements.txt（下限指定）を使う。
 # gradio は UI 専用で、テスト対象外なので入れない。
-rembg[cpu]==2.0.84
+rembg[cpu]==2.0.92
 onnxruntime==1.30.0
 pillow==12.3.0
 numpy==2.4.6

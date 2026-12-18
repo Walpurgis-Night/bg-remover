@@ -50,7 +50,7 @@ jobs:
       # キーに ci/requirements.txt のハッシュを含める。
       # rembg を更新したら必ずモデルを取り直し、古いモデルのキャッシュで変化を見逃さないようにする。
       - name: モデルのキャッシュ
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.rembg/models
           key: rembg-models-${{ runner.os }}-${{ hashFiles('ci/requirements.txt') }}

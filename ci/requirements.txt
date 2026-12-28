@@ -6,6 +6,6 @@
 # gradio は UI 専用で、テスト対象外なので入れない。
 rembg[cpu]==2.0.84
 onnxruntime==1.30.0
-pillow==12.3.0
+pillow==13.0.0
 numpy==2.4.6
 pytest==9.1.1

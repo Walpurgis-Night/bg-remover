@@ -96,7 +96,7 @@ jobs:
             --allowedTools "Read,Write,Edit,Glob,Grep,Bash(git diff:*),Bash(git log:*),Bash(git show:*)"
 
       # AI が書いたテストが少なくとも動くことを確かめる（落ちても PR は作り、本文に結果を書く）
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.range.outputs.changed == 'true'
         with:
           python-version: "3.11"

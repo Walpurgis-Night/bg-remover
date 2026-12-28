@@ -120,7 +120,7 @@ jobs:
       # 許可していない場所の変更は PR に含めない（add-paths で絞る）
       - name: 更新案の PR を作る
         if: steps.range.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: ai/test-proposal-${{ github.run_number }}
           add-paths: |
